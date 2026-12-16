@@ -9,6 +9,7 @@ services:
       - ./data:/data
     environment:
       - DB_PATH=/data/db.sqlite3
+    restart: unless-stopped
 
   front:
     image: minmajdl-front:latest
@@ -17,3 +18,4 @@ services:
       - "3000:3000"
     depends_on:
       - back
+    restart: unless-stopped

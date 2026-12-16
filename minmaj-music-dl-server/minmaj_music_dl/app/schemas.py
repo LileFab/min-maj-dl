@@ -1,4 +1,9 @@
-from app.models import Credential, SoundcloudAuthInformations, SpotifyAuthInformations
+from app.models import (
+    Credential,
+    PlaylistTransfer,
+    SoundcloudAuthInformations,
+    SpotifyAuthInformations,
+)
 from ninja import ModelSchema, Schema
 
 
@@ -57,6 +62,7 @@ class SpotifyAuthInformationsSchema(ModelSchema):
 
 
 class SoundcloudPlaylist(Schema):
+    urn: str | None = None
     title: str
     permalink_url: str
     duration: int
@@ -75,7 +81,41 @@ class SoundcloudTrack(Schema):
 
 
 class SpotifyPlaylist(Schema):
+    id: str = ""
     name: str
     dl_url: str
     track_count: int
     owner: str
+    owner_id: str = ""
+    collaborative: bool = False
+
+
+# Transferts de playlists
+
+
+class TransferSourcePlaylist(Schema):
+    id: str
+    name: str
+    url: str
+    track_count: int
+
+
+class PlaylistTransferSchema(ModelSchema):
+    class Meta:
+        model = PlaylistTransfer
+        fields = (
+            "id",
+            "source",
+            "target",
+            "source_name",
+            "source_url",
+            "target_url",
+            "status",
+            "message",
+            "total",
+            "processed",
+            "matched",
+            "unmatched",
+            "created_at",
+            "updated_at",
+        )

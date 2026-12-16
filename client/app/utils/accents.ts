@@ -18,6 +18,12 @@ export const ACCENTS = {
 		link: "text-red-600 hover:text-red-700",
 		dot: "bg-red-600",
 	},
+	violet: {
+		button: "bg-violet-600 hover:bg-violet-700",
+		ring: "focus:ring-violet-600 focus:border-violet-600",
+		link: "text-violet-700 hover:text-violet-800",
+		dot: "bg-violet-600",
+	},
 } as const;
 
 export type Accent = keyof typeof ACCENTS;

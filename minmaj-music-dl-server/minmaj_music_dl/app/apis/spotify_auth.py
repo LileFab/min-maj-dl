@@ -11,7 +11,12 @@ router = Router()
 # /sp_auth_infos
 @router.get("/status", response=dict)
 def status(request):
-    return {"connected": sp_auth_sv.is_connected(), "redirect_uri": SPOTIFY_REDIRECT_URI}
+    return {
+        "connected": sp_auth_sv.is_connected(),
+        # Faux pour une connexion antérieure à l'ajout des droits d'écriture
+        "can_write": sp_auth_sv.can_write(),
+        "redirect_uri": SPOTIFY_REDIRECT_URI,
+    }
 
 
 @router.get("/login-url", response=dict)

@@ -30,3 +30,5 @@ urllib3>=2.5.0
 yt-dlp>=2025.8.20
 gunicorn>=21.2,<22
 spotdl==4.6.0
+rapidfuzz
+Unidecode

@@ -26,6 +26,7 @@
 		<SoundcloudTab v-if="visited.has('soundcloud')" v-show="tab === 'soundcloud'" />
 		<SpotifyTab v-if="visited.has('spotify')" v-show="tab === 'spotify'" />
 		<YoutubeTab v-if="visited.has('youtube')" v-show="tab === 'youtube'" />
+		<TransferTab v-if="visited.has('transfer')" v-show="tab === 'transfer'" />
 	</div>
 </template>
 
@@ -37,6 +38,7 @@ const TABS = [
 	{ id: "soundcloud", label: "SoundCloud", accent: "orange" },
 	{ id: "spotify", label: "Spotify", accent: "green" },
 	{ id: "youtube", label: "YouTube", accent: "red" },
+	{ id: "transfer", label: "Transfert", accent: "violet" },
 ] as const satisfies readonly { id: string; label: string; accent: Accent }[];
 
 type TabId = (typeof TABS)[number]["id"];

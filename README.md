@@ -77,7 +77,15 @@ npm run dev
 2. Créez une nouvelle application
 3. Récupérez votre `client_id` et `client_secret`
 
-### 3. Dossier de téléchargement
+### 3. Transfert de playlists (Spotify ⇄ SoundCloud)
+L'onglet **Transfert** recopie une de tes playlists d'un service vers l'autre : chaque titre est recherché sur le service cible (titre, artiste, durée), la playlist est créée **en privé** sur ton compte et les titres introuvables sont listés.
+
+- **Vers SoundCloud** : connecte ton compte SoundCloud dans Réglages (« Connecter SoundCloud »). L'URI de redirection affichée (`http://127.0.0.1:8888/callback` par défaut, modifiable via la variable d'environnement `SOUNDCLOUD_REDIRECT_URI`) doit être déclarée dans ton app SoundCloud.
+- **Vers Spotify** : la création de playlists demande des droits supplémentaires. Si ton compte était connecté avant cette fonctionnalité, clique sur « Reconnecter » dans Réglages.
+- Côté Spotify, seules les playlists dont tu es propriétaire ou collaborateur sont transférables (limite de l'API Spotify).
+- SoundCloud limite une playlist à 500 titres.
+
+### 4. Dossier de téléchargement
 Modifiez la constante `DESTINATION_FOLDER` dans `minmaj-music-dl-server/minmaj_music_dl/app/constants.py` :
 
 ```python
@@ -100,6 +108,12 @@ http://localhost:8000/api
 #### SoundCloud Auth
 - `GET /sc_auth_infos/` - Récupérer les informations d'authentification
 - `GET /sc_auth_infos/authentificate` - Authentifier et obtenir un token
+
+#### Transfert
+- `GET /transfer/playlists?service=spotify|soundcloud` - Playlists du compte transférables
+- `POST /transfer/start?source=spotify|soundcloud&playlist_id=...` - Lancer un transfert (en arrière-plan)
+- `GET /transfer/` - Transferts récents et leur progression
+- `GET /transfer/{id}` - Suivi d'un transfert
 
 #### SoundCloud
 - `GET /soundcloud/playlists` - Récupérer les playlists

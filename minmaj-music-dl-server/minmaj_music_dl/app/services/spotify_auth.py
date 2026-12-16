@@ -4,7 +4,13 @@ from urllib.parse import urlencode, urlparse, parse_qs
 from django.utils import timezone
 
 from app.clients.spotify_auth import exchange_code, refresh_user_token
-from app.constants import SAFETY_MARGIN, SP_AUTHORIZE_URL, SP_SCOPES, SPOTIFY_REDIRECT_URI
+from app.constants import (
+    SAFETY_MARGIN,
+    SP_AUTHORIZE_URL,
+    SP_SCOPES,
+    SP_WRITE_SCOPE,
+    SPOTIFY_REDIRECT_URI,
+)
 from app.models import Credential, SpotifyAuthInformations
 
 
@@ -26,6 +32,12 @@ def _get_app_credentials() -> Credential:
 def is_connected() -> bool:
     sp = get()
     return bool(sp and sp.refresh_token)
+
+
+def can_write() -> bool:
+    """Le compte a autorisé la création / modification de playlists"""
+    sp = get()
+    return bool(sp and sp.refresh_token and SP_WRITE_SCOPE in (sp.scope or "").split())
 
 
 def get_login_url() -> str:
