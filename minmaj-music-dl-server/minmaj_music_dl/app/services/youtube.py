@@ -30,8 +30,18 @@ def _is_mix(url: str) -> bool:
     return list_id.startswith("RD")
 
 
+# Anti « Sign in to confirm you're not a bot » (cf. yt-dlp#10128), par ordre de préférence :
+# 1. PO Token : fourni par le conteneur bgutil-ytdlp-pot-provider (plugin pip du même nom)
+POT_PROVIDER_URL = os.environ.get("YOUTUBE_POT_PROVIDER_URL", "")
+# 2. Proxy : une autre IP si celle du serveur est bloquée par YouTube
+YOUTUBE_PROXY = os.environ.get("YOUTUBE_PROXY", "")
+# 3. Cookies (format Netscape) d'un compte connecté : dernier recours, le compte risque
+#    d'être bloqué. yt-dlp réécrit ce fichier : il doit être accessible en écriture
+YOUTUBE_COOKIES_FILE = os.environ.get("YOUTUBE_COOKIES_FILE", "/data/youtube-cookies.txt")
+
+
 def _ydl_options(path: str, url: str) -> dict:
-    return {
+    options = {
         # Meilleur flux audio disponible (en général Opus ~160k, sinon AAC),
         # gardé tel quel : un réencodage (mp3...) ne ferait que perdre en qualité
         "format": "bestaudio/best",
@@ -53,6 +63,13 @@ def _ydl_options(path: str, url: str) -> dict:
             {"key": "EmbedThumbnail"},
         ],
     }
+    if POT_PROVIDER_URL:
+        options["extractor_args"] = {"youtubepot-bgutilhttp": {"base_url": [POT_PROVIDER_URL]}}
+    if YOUTUBE_PROXY:
+        options["proxy"] = YOUTUBE_PROXY
+    if YOUTUBE_COOKIES_FILE and os.path.isfile(YOUTUBE_COOKIES_FILE):
+        options["cookiefile"] = YOUTUBE_COOKIES_FILE
+    return options
 
 
 def _run_ytdlp(url: str, path: str) -> None:

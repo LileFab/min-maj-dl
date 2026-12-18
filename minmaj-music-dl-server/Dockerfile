@@ -19,6 +19,8 @@ ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
 COPY --from=builder /install /usr/local
+# Runtime JS requis par yt-dlp pour résoudre les challenges YouTube
+COPY --from=denoland/deno:bin /deno /usr/local/bin/deno
 COPY --from=builder /app /app
 
 WORKDIR /app/minmaj_music_dl
